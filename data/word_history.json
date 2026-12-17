@@ -1,0 +1,20 @@
+[
+  {
+    "id": 2,
+    "date_time": "2026-12-17 11:22:57",
+    "source_name": "Pasted Text",
+    "total_words": 6,
+    "total_characters": 38,
+    "most_frequent_word": "python",
+    "unique_word_count": 6
+  },
+  {
+    "id": 1,
+    "date_time": "2026-12-17 11:18:04",
+    "source_name": "Pasted Text",
+    "total_words": 9,
+    "total_characters": 53,
+    "most_frequent_word": "python",
+    "unique_word_count": 5
+  }
+]

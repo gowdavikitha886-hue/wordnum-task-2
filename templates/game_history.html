@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game History | NumWord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">NumWord</span>
+          <span class="brand-subtitle">Play & Analyze</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Menu</p>
+        <a href="{{ url_for('index') }}" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="{{ url_for('game_page') }}" class="nav-link"><i class="fa-solid fa-dice"></i><span>Number Guessing Game</span></a>
+        <a href="{{ url_for('word_counter_page') }}" class="nav-link"><i class="fa-solid fa-file-lines"></i><span>Word Counter</span></a>
+        <p class="nav-section-label">Records</p>
+        <a href="{{ url_for('game_history_page') }}" class="nav-link active"><i class="fa-solid fa-clock-rotate-left"></i><span>Game History</span></a>
+        <a href="{{ url_for('word_history_page') }}" class="nav-link"><i class="fa-solid fa-chart-column"></i><span>Word Analysis History</span></a>
+        <p class="nav-section-label">Info</p>
+        <a href="{{ url_for('about_page') }}" class="nav-link"><i class="fa-solid fa-circle-info"></i><span>About Project</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-card">
+          <i class="fa-solid fa-code"></i>
+          <div>
+            <p class="footer-title">Built with Python</p>
+            <p class="footer-sub">Flask + Vanilla JS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-left">
+          <p class="topbar-greeting">Performance 📊</p>
+          <h1 class="topbar-title">Game History</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <div class="topbar-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-intro reveal">
+          <div>
+            <p class="section-kicker">Track your progress</p>
+            <h2 class="page-title">Your guessing game records</h2>
+            <p class="page-subtitle">Review past games, see your best score, and track how your guessing skills improve over time.</p>
+          </div>
+          <div class="page-intro-actions">
+            <button class="btn btn-danger-soft" id="clearGameHistoryBtn"><i class="fa-solid fa-trash"></i> Clear History</button>
+          </div>
+        </section>
+
+        <section class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-icon icon-purple"><i class="fa-solid fa-gamepad"></i></div>
+            <div class="stat-info">
+              <p class="stat-label">Total Games</p>
+              <p class="stat-value">{{ stats.total_games }}</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-cyan"><i class="fa-solid fa-trophy"></i></div>
+            <div class="stat-info">
+              <p class="stat-label">Best Score</p>
+              <p class="stat-value">{{ stats.best_score }}</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-gold"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info">
+              <p class="stat-label">Wins</p>
+              <p class="stat-value">{{ stats.wins }}</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-pink"><i class="fa-solid fa-percent"></i></div>
+            <div class="stat-info">
+              <p class="stat-label">Win Rate</p>
+              <p class="stat-value">{{ stats.win_rate }}%</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">History</p>
+              <h3 class="panel-title">All Game Results</h3>
+            </div>
+            <span class="panel-badge"><i class="fa-solid fa-database"></i> Stored locally (JSON)</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date & Time</th>
+                  <th>Difficulty</th>
+                  <th>Range</th>
+                  <th>Attempts</th>
+                  <th>Score</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% if history %}
+                  {% for item in history %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.date_time }}</td>
+                    <td><span class="pill pill-diff-{{ item.difficulty|lower }}">{{ item.difficulty }}</span></td>
+                    <td>{{ item.range }}</td>
+                    <td>{{ item.attempts_used }} / {{ item.max_attempts }}</td>
+                    <td class="score-cell">{{ item.score }}</td>
+                    <td>
+                      {% if item.result == 'Won' %}
+                        <span class="pill pill-win"><i class="fa-solid fa-trophy"></i> Won</span>
+                      {% else %}
+                        <span class="pill pill-loss"><i class="fa-solid fa-xmark"></i> Lost</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr class="empty-row">
+                    <td colspan="7">
+                      <div class="table-empty">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>No games played yet. <a href="{{ url_for('game_page') }}" class="inline-link">Play your first game</a>.</span>
+                      </div>
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>© 2026 NumWord — Number Guessing Game & Word Counter. Built with <span class="heart">♥</span> using Python & Flask.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Project | NumWord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">NumWord</span>
+          <span class="brand-subtitle">Play & Analyze</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Menu</p>
+        <a href="{{ url_for('index') }}" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="{{ url_for('game_page') }}" class="nav-link"><i class="fa-solid fa-dice"></i><span>Number Guessing Game</span></a>
+        <a href="{{ url_for('word_counter_page') }}" class="nav-link"><i class="fa-solid fa-file-lines"></i><span>Word Counter</span></a>
+        <p class="nav-section-label">Records</p>
+        <a href="{{ url_for('game_history_page') }}" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Game History</span></a>
+        <a href="{{ url_for('word_history_page') }}" class="nav-link"><i class="fa-solid fa-chart-column"></i><span>Word Analysis History</span></a>
+        <p class="nav-section-label">Info</p>
+        <a href="{{ url_for('about_page') }}" class="nav-link active"><i class="fa-solid fa-circle-info"></i><span>About Project</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-card">
+          <i class="fa-solid fa-code"></i>
+          <div>
+            <p class="footer-title">Built with Python</p>
+            <p class="footer-sub">Flask + Vanilla JS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-left">
+          <p class="topbar-greeting">Project Info ℹ️</p>
+          <h1 class="topbar-title">About Project</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <div class="topbar-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-intro reveal">
+          <div>
+            <p class="section-kicker">College Mini Project</p>
+            <h2 class="page-title">Number Guessing Game & Word Counter</h2>
+            <p class="page-subtitle">A Python + Flask web application that combines an interactive guessing game with a file-based word frequency analyzer, wrapped in a modern UI.</p>
+          </div>
+        </section>
+
+        <section class="about-grid reveal">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Overview</p>
+                <h3 class="panel-title">Project Objectives</h3>
+              </div>
+            </div>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-circle-check"></i> Demonstrate core Python concepts through a practical, interactive application.</li>
+              <li><i class="fa-solid fa-circle-check"></i> Use the <code>random</code> module to generate unpredictable game values.</li>
+              <li><i class="fa-solid fa-circle-check"></i> Practice file handling by reading and analyzing <code>.txt</code> files.</li>
+              <li><i class="fa-solid fa-circle-check"></i> Apply string manipulation and dictionaries for word frequency analysis.</li>
+              <li><i class="fa-solid fa-circle-check"></i> Build a clean, user-friendly web interface using Flask templates.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Stack</p>
+                <h3 class="panel-title">Technologies Used</h3>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="tech-tag"><i class="fa-solid fa-flask"></i> Flask</span>
+              <span class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="tech-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="tech-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="tech-tag"><i class="fa-solid fa-database"></i> JSON Storage</span>
+            </div>
+            <div class="about-note">
+              <i class="fa-solid fa-lightbulb"></i>
+              <p>The core game and text analysis logic is implemented in Python. JavaScript is used for UI interactions and API calls.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Learning</p>
+              <h3 class="panel-title">Python Concepts Demonstrated</h3>
+            </div>
+          </div>
+          <div class="concepts-grid">
+            <div class="concept-card">
+              <div class="concept-icon"><i class="fa-solid fa-shuffle"></i></div>
+              <h4>random module</h4>
+              <p><code>random.randint()</code> generates the secret number for each new game.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-icon cyan"><i class="fa-solid fa-code-branch"></i></div>
+              <h4>Conditionals</h4>
+              <p><code>if / elif / else</code> checks guesses and returns the right hint.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-icon gold"><i class="fa-solid fa-repeat"></i></div>
+              <h4>Loops</h4>
+              <p><code>for</code> loops count words and compute frequencies from text.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-icon pink"><i class="fa-solid fa-file-import"></i></div>
+              <h4>File Handling</h4>
+              <p><code>open()</code> reads uploaded <code>.txt</code> files safely on the server.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-icon green"><i class="fa-solid fa-book"></i></div>
+              <h4>Dictionaries</h4>
+              <p>Word frequencies are stored and processed using dictionaries and <code>Counter</code>.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-icon orange"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Exception Handling</h4>
+              <p><code>try / except</code> handles invalid inputs and file errors gracefully.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>© 2026 NumWord — Number Guessing Game & Word Counter. Built with <span class="heart">♥</span> using Python & Flask.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

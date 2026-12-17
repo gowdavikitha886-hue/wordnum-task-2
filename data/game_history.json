@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "date_time": "2026-12-17 11:22:14",
+    "difficulty": "Easy",
+    "attempts_used": 3,
+    "max_attempts": 10,
+    "score": 1300,
+    "result": "Won",
+    "secret_number": 3,
+    "range": "1 - 50"
+  }
+]

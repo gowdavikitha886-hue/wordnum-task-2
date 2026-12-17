@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter & Analyzer | NumWord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">NumWord</span>
+          <span class="brand-subtitle">Play & Analyze</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Menu</p>
+        <a href="{{ url_for('index') }}" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="{{ url_for('game_page') }}" class="nav-link"><i class="fa-solid fa-dice"></i><span>Number Guessing Game</span></a>
+        <a href="{{ url_for('word_counter_page') }}" class="nav-link active"><i class="fa-solid fa-file-lines"></i><span>Word Counter</span></a>
+        <p class="nav-section-label">Records</p>
+        <a href="{{ url_for('game_history_page') }}" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Game History</span></a>
+        <a href="{{ url_for('word_history_page') }}" class="nav-link"><i class="fa-solid fa-chart-column"></i><span>Word Analysis History</span></a>
+        <p class="nav-section-label">Info</p>
+        <a href="{{ url_for('about_page') }}" class="nav-link"><i class="fa-solid fa-circle-info"></i><span>About Project</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-card">
+          <i class="fa-solid fa-code"></i>
+          <div>
+            <p class="footer-title">Built with Python</p>
+            <p class="footer-sub">Flask + Vanilla JS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-left">
+          <p class="topbar-greeting">Text Analyzer 📝</p>
+          <h1 class="topbar-title">Word Counter</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <div class="topbar-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-intro reveal">
+          <div>
+            <p class="section-kicker">Python file handling & dictionaries</p>
+            <h2 class="page-title">Analyze your text in seconds</h2>
+            <p class="page-subtitle">Upload a <code>.txt</code> file or paste text. Python will count words, characters, sentences, and show the most frequent words using dictionary/Counter logic.</p>
+          </div>
+        </section>
+
+        <section class="analyzer-layout reveal">
+          <!-- Input panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Input</p>
+                <h3 class="panel-title">Upload or Paste Text</h3>
+              </div>
+              <span class="panel-badge"><i class="fa-solid fa-file-circle-check"></i> .txt only</span>
+            </div>
+
+            <div class="input-tabs">
+              <button class="tab-btn active" data-tab="pasteTab"><i class="fa-solid fa-keyboard"></i> Paste Text</button>
+              <button class="tab-btn" data-tab="uploadTab"><i class="fa-solid fa-cloud-arrow-up"></i> Upload File</button>
+            </div>
+
+            <div class="tab-content active" id="pasteTab">
+              <label for="textInput" class="label">Your Text</label>
+              <textarea id="textInput" class="text-input textarea-input" placeholder="Paste or type your text here...&#10;&#10;Example: Python is easy. Python is powerful. Python is useful." rows="10"></textarea>
+              <div class="input-meta">
+                <span id="liveCharCount">0 characters</span>
+                <span id="liveWordCount">0 words</span>
+              </div>
+            </div>
+
+            <div class="tab-content" id="uploadTab">
+              <label class="label">Upload a .txt file</label>
+              <div class="file-drop-zone" id="fileDropZone">
+                <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+                <div class="drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <p class="drop-title">Drag & drop your file here</p>
+                <p class="drop-text">or click to browse. Only <strong>.txt</strong> files up to 1 MB are accepted.</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="browseFileBtn"><i class="fa-solid fa-folder-open"></i> Browse File</button>
+              </div>
+              <div class="selected-file" id="selectedFile" style="display:none;">
+                <div class="selected-file-info">
+                  <i class="fa-solid fa-file-lines"></i>
+                  <div>
+                    <p class="selected-file-name" id="selectedFileName">file.txt</p>
+                    <p class="selected-file-size" id="selectedFileSize">0 KB</p>
+                  </div>
+                </div>
+                <button type="button" class="icon-btn danger" id="removeFileBtn" title="Remove file"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <p class="input-hint"><i class="fa-solid fa-circle-info"></i> When a file is selected, it will be analyzed (pasted text will be ignored for that analysis).</p>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="analyzeBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Text</button>
+              <button class="btn btn-ghost" id="clearTextBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+              <button class="btn btn-ghost" id="loadSampleBtn"><i class="fa-solid fa-flask"></i> Load Sample</button>
+            </div>
+          </div>
+
+          <!-- Results panel -->
+          <div class="panel results-panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Results</p>
+                <h3 class="panel-title">Analysis Summary</h3>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" id="copyResultsBtn" title="Copy results"><i class="fa-solid fa-copy"></i></button>
+                <button class="icon-btn" id="downloadReportBtn" title="Download report"><i class="fa-solid fa-download"></i></button>
+              </div>
+            </div>
+
+            <div class="analysis-meta" id="analysisMeta">
+              <span class="meta-pill"><i class="fa-solid fa-file"></i> <span id="resultSourceName">No analysis yet</span></span>
+            </div>
+
+            <div class="results-stats-grid">
+              <div class="result-stat">
+                <div class="result-stat-icon"><i class="fa-solid fa-font"></i></div>
+                <p class="result-stat-value" id="resTotalWords">0</p>
+                <p class="result-stat-label">Total Words</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon cyan"><i class="fa-solid fa-text-width"></i></div>
+                <p class="result-stat-value" id="resTotalChars">0</p>
+                <p class="result-stat-label">Total Characters</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon pink"><i class="fa-solid fa-text-slash"></i></div>
+                <p class="result-stat-value" id="resCharsNoSpaces">0</p>
+                <p class="result-stat-label">Chars (No Spaces)</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon gold"><i class="fa-solid fa-lines-leaning"></i></div>
+                <p class="result-stat-value" id="resSentences">0</p>
+                <p class="result-stat-label">Sentences</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon green"><i class="fa-solid fa-paragraph"></i></div>
+                <p class="result-stat-value" id="resParagraphs">0</p>
+                <p class="result-stat-label">Paragraphs</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon purple"><i class="fa-solid fa-ruler-horizontal"></i></div>
+                <p class="result-stat-value" id="resAvgWordLen">0</p>
+                <p class="result-stat-label">Avg. Word Length</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon orange"><i class="fa-solid fa-star"></i></div>
+                <p class="result-stat-value small-text" id="resMostFrequent">-</p>
+                <p class="result-stat-label">Most Frequent Word</p>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-icon teal"><i class="fa-solid fa-fingerprint"></i></div>
+                <p class="result-stat-value" id="resUniqueWords">0</p>
+                <p class="result-stat-label">Unique Words</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Frequency section -->
+        <section class="frequency-layout reveal">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Frequency</p>
+                <h3 class="panel-title">Top 10 Most Frequent Words</h3>
+              </div>
+              <span class="panel-badge"><i class="fa-solid fa-filter"></i> Stop words ignored</span>
+            </div>
+            <div class="chart-wrap" id="frequencyChart">
+              <div class="empty-state small">
+                <div class="empty-icon"><i class="fa-solid fa-chart-bar"></i></div>
+                <p class="empty-title">No data to display</p>
+                <p class="empty-text">Analyze some text to see the word frequency chart here.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Details</p>
+                <h3 class="panel-title">Word Frequency Table</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Word</th>
+                    <th>Count</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody id="frequencyTableBody">
+                  <tr class="empty-row">
+                    <td colspan="4">
+                      <div class="table-empty">
+                        <i class="fa-solid fa-table"></i>
+                        <span>Run an analysis to see word frequencies.</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>© 2026 NumWord — Number Guessing Game & Word Counter. Built with <span class="heart">♥</span> using Python & Flask.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
